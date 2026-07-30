@@ -1,0 +1,17 @@
+{
+  "name": "@sightmap/katalon-or",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Generate a Katalon Studio Object Repository from a .sightmap/ corpus",
+  "license": "MIT",
+  "type": "module",
+  "bin": {
+    "sightmap-to-katalon": "./index.mjs"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "dependencies": {
+    "yaml": "^2.6.0"
+  }
+}
