@@ -1,0 +1,39 @@
+version: 1
+
+components:
+  - name: SiteHeader
+    selector: header
+    children:
+      - name: NavLink
+        selector: a
+        properties:
+          - name: label
+            extract: text
+  # Selector alternatives: the first entry matches nothing on the fixture
+  # page, so matching must fall through to `footer nav`.
+  - name: FooterNav
+    selector:
+      - '[data-testid="footer-nav"]'
+      - footer nav
+
+views:
+  - name: ProductListPage
+    route: /**
+    components:
+      - name: ProductCard
+        selector: '[data-testid="product-pod"]'
+        properties:
+          - name: title
+            extract: '[data-testid="title"]'
+          - name: brand
+            extract: '[data-testid="title"]'
+            transform: first_word
+          - name: price
+            extract: .price
+            transform: first_dollar
+        children:
+          - name: AddToCartButton
+            selector: 'button[data-testid="atc"]'
+            properties:
+              - name: sku
+                extract: attr=data-sku
